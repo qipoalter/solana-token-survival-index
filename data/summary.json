@@ -1,0 +1,295 @@
+{
+  "snapshots_used": [
+    "cohort-sample-20261212-0333Z.json",
+    "cohort-sample-20261212-122341Z.json",
+    "cohort-sample-20261213-003710Z.json",
+    "cohort-sample-20261213-123232Z.json"
+  ],
+  "snapshots_excluded_not_locked_method": [
+    "cohort-sample-20261212-0037Z.json"
+  ],
+  "cohorts": {
+    "<1 jam": {
+      "snapshots": 4,
+      "metrics": {
+        "sample_tokens": {
+          "mean": 125.25,
+          "min": 94,
+          "max": 152,
+          "n_snapshots": 4
+        },
+        "median_reserve_usd": {
+          "mean": 1282.62,
+          "min": 1272.91,
+          "max": 1292.11,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_1000": {
+          "mean": 41.12,
+          "min": 35.5,
+          "max": 43.6,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_100": {
+          "mean": 18.4,
+          "min": 14.0,
+          "max": 21.0,
+          "n_snapshots": 4
+        },
+        "pct_vol24_under_10": {
+          "mean": 7.48,
+          "min": 5.9,
+          "max": 8.8,
+          "n_snapshots": 4
+        },
+        "median_vol24_usd": {
+          "mean": 248.78,
+          "min": 159.6,
+          "max": 352.4,
+          "n_snapshots": 4
+        }
+      }
+    },
+    "1 jam": {
+      "snapshots": 4,
+      "metrics": {
+        "sample_tokens": {
+          "mean": 134.5,
+          "min": 112,
+          "max": 153,
+          "n_snapshots": 4
+        },
+        "median_reserve_usd": {
+          "mean": 1248.8,
+          "min": 1168.18,
+          "max": 1278.17,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_1000": {
+          "mean": 40.55,
+          "min": 35.7,
+          "max": 46.3,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_100": {
+          "mean": 18.07,
+          "min": 14.4,
+          "max": 22.8,
+          "n_snapshots": 4
+        },
+        "pct_vol24_under_10": {
+          "mean": 13.05,
+          "min": 3.9,
+          "max": 27.7,
+          "n_snapshots": 4
+        },
+        "median_vol24_usd": {
+          "mean": 181.29,
+          "min": 93.55,
+          "max": 242.99,
+          "n_snapshots": 4
+        }
+      }
+    },
+    "6 jam": {
+      "snapshots": 4,
+      "metrics": {
+        "sample_tokens": {
+          "mean": 132.5,
+          "min": 120,
+          "max": 152,
+          "n_snapshots": 4
+        },
+        "median_reserve_usd": {
+          "mean": 1193.74,
+          "min": 1046.8,
+          "max": 1282.23,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_1000": {
+          "mean": 40.15,
+          "min": 31.7,
+          "max": 48.9,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_100": {
+          "mean": 21.95,
+          "min": 12.5,
+          "max": 29.6,
+          "n_snapshots": 4
+        },
+        "pct_vol24_under_10": {
+          "mean": 7.78,
+          "min": 4.5,
+          "max": 10.0,
+          "n_snapshots": 4
+        },
+        "median_vol24_usd": {
+          "mean": 359.57,
+          "min": 203.83,
+          "max": 608.38,
+          "n_snapshots": 4
+        }
+      }
+    },
+    "24 jam": {
+      "snapshots": 4,
+      "metrics": {
+        "sample_tokens": {
+          "mean": 131.75,
+          "min": 112,
+          "max": 154,
+          "n_snapshots": 4
+        },
+        "median_reserve_usd": {
+          "mean": 1244.78,
+          "min": 1149.67,
+          "max": 1279.23,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_1000": {
+          "mean": 41.73,
+          "min": 37.5,
+          "max": 46.7,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_100": {
+          "mean": 23.23,
+          "min": 20.5,
+          "max": 25.9,
+          "n_snapshots": 4
+        },
+        "pct_vol24_under_10": {
+          "mean": 57.6,
+          "min": 39.3,
+          "max": 69.6,
+          "n_snapshots": 4
+        },
+        "pct_no_tx24": {
+          "mean": 45.08,
+          "min": 31.1,
+          "max": 54.5,
+          "n_snapshots": 4
+        },
+        "pct_alive_24h": {
+          "mean": 46.4,
+          "min": 36.4,
+          "max": 60.7,
+          "n_snapshots": 3
+        },
+        "median_vol24_usd": {
+          "mean": 9.18,
+          "min": 0.0,
+          "max": 36.69,
+          "n_snapshots": 4
+        }
+      }
+    },
+    "3 hari": {
+      "snapshots": 4,
+      "metrics": {
+        "sample_tokens": {
+          "mean": 126.25,
+          "min": 113,
+          "max": 157,
+          "n_snapshots": 4
+        },
+        "median_reserve_usd": {
+          "mean": 1256.23,
+          "min": 1237.11,
+          "max": 1274.04,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_1000": {
+          "mean": 44.9,
+          "min": 42.5,
+          "max": 48.3,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_100": {
+          "mean": 25.2,
+          "min": 23.9,
+          "max": 27.1,
+          "n_snapshots": 4
+        },
+        "pct_vol24_under_10": {
+          "mean": 98.9,
+          "min": 97.3,
+          "max": 100.0,
+          "n_snapshots": 4
+        },
+        "pct_no_tx24": {
+          "mean": 92.38,
+          "min": 80.5,
+          "max": 99.4,
+          "n_snapshots": 4
+        },
+        "pct_alive_24h": {
+          "mean": 1.47,
+          "min": 0.0,
+          "max": 2.7,
+          "n_snapshots": 3
+        },
+        "median_vol24_usd": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_snapshots": 4
+        }
+      }
+    },
+    "7 hari": {
+      "snapshots": 4,
+      "metrics": {
+        "sample_tokens": {
+          "mean": 83.75,
+          "min": 60,
+          "max": 118,
+          "n_snapshots": 4
+        },
+        "median_reserve_usd": {
+          "mean": 1133.06,
+          "min": 617.13,
+          "max": 1331.5,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_1000": {
+          "mean": 45.48,
+          "min": 39.8,
+          "max": 52.6,
+          "n_snapshots": 4
+        },
+        "pct_reserve_under_100": {
+          "mean": 29.1,
+          "min": 20.3,
+          "max": 38.5,
+          "n_snapshots": 4
+        },
+        "pct_vol24_under_10": {
+          "mean": 99.35,
+          "min": 97.4,
+          "max": 100.0,
+          "n_snapshots": 4
+        },
+        "pct_no_tx24": {
+          "mean": 97.75,
+          "min": 92.3,
+          "max": 100.0,
+          "n_snapshots": 4
+        },
+        "pct_alive_24h": {
+          "mean": 0.87,
+          "min": 0.0,
+          "max": 2.6,
+          "n_snapshots": 3
+        },
+        "median_vol24_usd": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_snapshots": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana Token Survival Index — when do new Solana tokens actually die?</title>
+<meta name="description" content="Across 4 method-locked CoinGecko snapshots, 45.1% of sampled Solana tokens are silent at 24 hours, 92.4% at 3 days, 97.8% at 7 days.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#070b16;--panel:#101830;--panel2:#0c1329;--line:#24315e;--text:#f2f5ff;--muted:#a7b4dd;--dim:#7e8cbd;--green:#14f195;--purple:#9945ff;--cyan:#38e1ff}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
+ background:radial-gradient(900px 480px at 85% -5%,rgba(153,69,255,.28),transparent 60%),
+ radial-gradient(800px 460px at 0% 12%,rgba(20,241,149,.16),transparent 60%),var(--bg)}
+main{max-width:1080px;margin:auto;padding:56px 24px 64px}
+.eyebrow{letter-spacing:.18em;font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase}
+h1{font-size:clamp(38px,6.2vw,68px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.02em;max-width:15ch}
+h1 .grad{background:linear-gradient(92deg,var(--green),var(--cyan) 55%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:var(--muted);max-width:62ch;margin:0}
+.lede b{color:var(--text)}
+section{margin-top:56px}
+h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+.kicker{color:var(--muted);line-height:1.55;margin:0 0 22px;max-width:66ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#3a4c8f}
+.card .age{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .big{font-size:clamp(48px,6vw,68px);font-weight:850;letter-spacing:-.03em;margin:10px 0 2px;
+ background:linear-gradient(92deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card:last-child .big{background:linear-gradient(92deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text}
+.card .what{color:var(--muted);line-height:1.45}
+.meter{height:8px;background:#1a2550;border-radius:99px;margin:18px 0 10px;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--purple));animation:grow 1.4s ease both}
+.meter em{position:absolute;top:-3px;height:14px;background:#fff;border-radius:99px;opacity:.9}
+.range{color:var(--dim);font-size:14px}
+@keyframes grow{from{width:0}}
+.chart{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:22px 22px 10px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:14px;padding:6px 2px 14px}
+.legend span::before{content:"";display:inline-block;width:22px;height:4px;border-radius:99px;vertical-align:middle;margin-right:8px;background:linear-gradient(90deg,var(--green),var(--purple))}
+.legend .band::before{height:12px;background:rgba(56,225,255,.28)}
+.insight{display:flex;gap:18px;align-items:center;background:linear-gradient(92deg,rgba(20,241,149,.13),rgba(153,69,255,.13));
+ border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:56px}
+.insight .num{font-size:clamp(30px,4.4vw,46px);font-weight:850;white-space:nowrap}
+.insight p{margin:0;color:var(--muted);line-height:1.6;font-size:17px}.insight b{color:var(--text)}
+table{width:100%;border-collapse:collapse;background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:14px 16px;text-align:right;border-bottom:1px solid #1d2950;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+tbody tr:last-child td{border-bottom:0} tbody tr:hover{background:#121c3d}
+td .r{color:var(--dim);font-size:13px;display:block}
+td.hot{font-weight:800;color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:24px}
+.box h3{margin:0 0 12px;font-size:19px}
+.box ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.6}
+.box li{margin:8px 0}.box b{color:var(--text)}
+footer{margin-top:48px;color:var(--dim);line-height:1.7;font-size:14px;border-top:1px solid var(--line);padding-top:22px}
+code{color:var(--cyan);font-size:.92em}
+.reveal{animation:up .8s ease both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:24px}
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
+.toggles button{background:#16204a;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;transition:all .2s}
+.toggles button:hover{color:#fff;border-color:#3a4c8f}
+.toggles button.on{background:linear-gradient(92deg,var(--green),var(--cyan));color:#04140c;border-color:transparent}
+.barrow{display:grid;grid-template-columns:92px 1fr 168px;gap:14px;align-items:center;margin:13px 0}
+.barrow .age{font-weight:700;color:var(--muted)}
+.btrack{position:relative;height:26px;background:#182354;border-radius:99px}
+.bfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--cyan) 60%,var(--purple));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bwhisk{position:absolute;top:10px;height:6px;background:#fff;border-radius:99px;opacity:.9;transition:left .8s,width .8s}
+.bval{font-variant-numeric:tabular-nums;font-weight:800}.bval small{color:var(--dim);font-weight:400;display:block}
+.dexrow{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;margin:11px 0}
+.dexbar{display:flex;height:24px;border-radius:99px;overflow:hidden;background:#182354}
+.dexbar i{display:block;height:100%}
+.dexlegend{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:14px}
+.dexlegend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px;background:var(--c,#3a4c8f)}
+td.heat{background:linear-gradient(90deg,rgba(20,241,149,.16),rgba(153,69,255,.22))}
+@media(max-width:760px){.barrow{grid-template-columns:64px 1fr 104px}.dexrow{grid-template-columns:64px 1fr}}
+@media(max-width:760px){.cards,.grid{grid-template-columns:1fr}.insight{flex-direction:column;align-items:flex-start}
+ th,td{padding:10px 8px;font-size:14px}main{padding:36px 16px 48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<header class="reveal">
+ <p class="eyebrow">Solana Token Survival Index · CoinGecko Onchain data</p>
+ <h1>New Solana tokens don’t die when liquidity vanishes. <span class="grad">They die when trading stops.</span></h1>
+ <p class="lede">We checked new Solana tokens <b>4 separate times</b> (12–13 Dec 2026). This is how many had
+ <b>not a single trade in the last 24 hours</b> — shown with the full spread across checks, never one fragile number.</p>
+</header>
+
+<div class="cards reveal d1" id="cards">
+ <article class="card"><div class="age">24 hours old</div><div class="big">45.1%</div>
+  <div class="what">had no trades at all in the last 24 hours</div>
+  <div class="meter"><i style="width:45.1%"></i><em style="left:31.1%;width:23.4%"></em></div>
+  <div class="range">across 4 checks: 31.1–54.5%</div></article>
+ <article class="card"><div class="age">3 days old</div><div class="big">92.4%</div>
+  <div class="what">had no trades at all in the last 24 hours</div>
+  <div class="meter"><i style="width:92.4%"></i><em style="left:80.5%;width:18.9%"></em></div>
+  <div class="range">across 4 checks: 80.5–99.4%</div></article>
+ <article class="card"><div class="age">7 days old</div><div class="big">97.8%</div>
+  <div class="what">had no trades at all in the last 24 hours</div>
+  <div class="meter"><i style="width:97.8%"></i><em style="left:92.3%;width:7.7%"></em></div>
+  <div class="range">across 4 checks: 92.3–100%</div></article>
+</div>
+
+<section id="curve" class="reveal d2">
+ <h2>How fast tokens go quiet</h2>
+ <p class="kicker">Day-one numbers jump around depending on when tokens were born. By day 3, almost all are quiet — in every check.</p>
+ <div class="chart">
+  <svg viewBox="0 0 860 370" role="img" aria-label="Share of tokens with no transactions in prior 24 hours: 45.1 percent at 24 hours (range 31.1 to 54.5), 92.4 percent at 3 days (80.5 to 99.4), 97.8 percent at 7 days (92.3 to 100).">
+   <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#14f195"/><stop offset="1" stop-color="#9945ff"/></linearGradient></defs>
+   <g stroke="#22305e" stroke-width="1">
+    <line x1="70" y1="30" x2="810" y2="30"/><line x1="70" y1="100" x2="810" y2="100"/>
+    <line x1="70" y1="170" x2="810" y2="170"/><line x1="70" y1="240" x2="810" y2="240"/>
+    <line x1="70" y1="310" x2="810" y2="310"/></g>
+   <g fill="#7e8cbd" font-size="14" text-anchor="end">
+    <text x="58" y="35">100%</text><text x="58" y="105">75%</text><text x="58" y="175">50%</text>
+    <text x="58" y="245">25%</text><text x="58" y="315">0%</text></g>
+   <polygon points="110,157 440,32 780,30 780,52 440,85 110,223" fill="rgba(56,225,255,.20)"/>
+   <polyline points="110,184 440,51 780,36" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round"/>
+   <g fill="#0b1020" stroke="#fff" stroke-width="3">
+    <circle cx="110" cy="184" r="9"/><circle cx="440" cy="51" r="9"/><circle cx="780" cy="36" r="9"/></g>
+   <g fill="#f2f5ff" font-size="26" font-weight="800" text-anchor="middle">
+    <text x="110" y="140">45.1%</text>
+    <text x="420" y="110">92.4%</text><text x="742" y="86">97.8%</text></g>
+   <g fill="#a7b4dd" font-size="15" text-anchor="middle">
+    <text x="110" y="262">4 checks: 31.1–54.5%</text><text x="440" y="134">4 checks: 80.5–99.4%</text>
+    <text x="742" y="110">4 checks: 92.3–100%</text></g>
+   <g fill="#f2f5ff" font-size="17" font-weight="700" text-anchor="middle">
+    <text x="110" y="348">24 hours</text><text x="440" y="348">3 days</text><text x="780" y="348">7 days</text></g>
+  </svg>
+  <div class="legend"><span>Average of 4 checks</span><span class="band">Spread across checks (lowest–highest)</span></div>
+ </div>
+</section>
+
+<div class="insight" id="insight">
+ <div class="num">~$1.1–1.3k</div>
+ <p><b>The money left in the pool barely changes with age.</b> It is still sitting there — the trading is not.
+ So leftover money is a poor sign of life; tokens die when trading stops, not when money vanishes.</p>
+</div>
+
+
+<section id="explore">
+ <h2>Explore it yourself</h2>
+ <p class="kicker">Pick a question. Every bar is the average of 4 checks; the white stripe is the spread
+ from the lowest to the highest check. Hover any bar for the exact numbers.</p>
+ <div class="panel">
+  <div class="toggles" role="tablist">
+   <button class="on" data-m="notx">No trades in last 24h</button>
+   <button data-m="vol">Traded &lt; $10 in 24h</button>
+   <button data-m="res1k">Pool money &lt; $1,000</button>
+   <button data-m="res100">Pool money &lt; $100</button>
+  </div>
+  <div id="bars"></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h3 style="margin:0 0 6px;font-size:20px">Where these tokens live</h3>
+  <p class="kicker" style="margin-bottom:16px">Share of sampled tokens by launchpad/DEX, average of 4 checks.
+  One launchpad dominates at every age — this is mostly a pump.fun story.</p>
+  <div id="dex"></div>
+  <div class="dexlegend">
+   <span style="--c:#14f195">pump.fun</span><span style="--c:#38e1ff">pumpswap</span><span style="--c:#9945ff">meteora-damm-v2</span><span style="--c:#3a4c8f">other</span>
+  </div>
+ </div>
+</section>
+<script>
+const AGES=["<1 hour","1 hour","6 hours","24 hours","3 days","7 days"];
+const M={
+ notx:{label:"no trades in last 24h",d:[null,null,null,[45.1,31.1,54.5],[92.4,80.5,99.4],[97.8,92.3,100]]},
+ vol:{label:"traded under $10 in 24h",d:[[7.5,5.9,8.8],[13.1,3.9,27.7],[7.8,4.5,10.0],[57.6,39.3,69.6],[98.9,97.3,100],[99.3,97.4,100]]},
+ res1k:{label:"pool money under $1,000",d:[[41.1,35.5,43.6],[40.6,35.7,46.3],[40.2,31.7,48.9],[41.7,37.5,46.7],[44.9,42.5,48.3],[45.5,39.8,52.6]]},
+ res100:{label:"pool money under $100",d:[[18.4,14.0,21.0],[18.1,14.4,22.8],[22.0,12.5,29.6],[23.2,20.5,25.9],[25.2,23.9,27.1],[29.1,20.3,38.5]]}};
+const bars=document.getElementById('bars');
+function render(k){const m=M[k];bars.innerHTML=AGES.map((a,i)=>{const v=m.d[i];
+ if(!v)return `<div class="barrow"><span class="age">${a}</span><div class="btrack"></div><span class="bval">—<small>too young to tell</small></span></div>`;
+ return `<div class="barrow" title="${a}: ${v[0]}% ${m.label} (4 checks: ${v[1]}–${v[2]}%)"><span class="age">${a}</span>
+ <div class="btrack"><div class="bfill" style="width:${v[0]}%"></div><div class="bwhisk" style="left:${v[1]}%;width:${(v[2]-v[1]).toFixed(1)}%"></div></div>
+ <span class="bval">${v[0]}%<small>4 checks: ${v[1]}–${v[2]}%</small></span></div>`}).join('')}
+render('notx');
+document.querySelectorAll('.toggles button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.toggles button').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');render(b.dataset.m)});
+const DEX=[[85.8,6.0,4.4,3.8],[87.0,5.9,4.5,2.6],[84.7,7.3,4.8,3.2],[82.8,4.2,4.4,8.6],[85.9,7.6,3.3,3.2],[80.4,9.0,4.8,5.8]];
+const COL=['#14f195','#38e1ff','#9945ff','#3a4c8f'],NAMES=['pump.fun','pumpswap','meteora-damm-v2','other'];
+document.getElementById('dex').innerHTML=AGES.map((a,i)=>
+ `<div class="dexrow"><span class="age" style="font-weight:700;color:var(--muted)">${a}</span>
+  <div class="dexbar">${DEX[i].map((v,j)=>`<i title="${a} · ${NAMES[j]}: ${v}%" style="width:${v}%;background:${COL[j]}"></i>`).join('')}</div></div>`).join('');
+document.querySelectorAll('.dexlegend span').forEach((el,j)=>{
+ el.style.setProperty('--c',COL[j]);
+ el.insertAdjacentHTML('afterbegin','')});
+</script>
+<section id="table">
+ <h2>The full picture, age by age</h2>
+ <p class="kicker">Average of 4 checks, spread underneath. “No trades” only makes sense from 24 hours old —
+ younger tokens were born inside that window, so they show —.</p>
+ <table><thead><tr><th>Token age</th><th>Tokens checked</th><th>No trades in last 24h</th>
+ <th>Traded &lt; $10 in 24h</th><th>Pool money &lt; $1,000</th><th>Typical pool money</th></tr></thead><tbody>
+ <tr><td>&lt;1 hour</td><td>125<span class="r">94–152</span></td><td>—</td><td>7.5%<span class="r">5.9–8.8</span></td><td>41.1%<span class="r">35.5–43.6</span></td><td>$1,283<span class="r">$1,273–$1,292</span></td></tr>
+ <tr><td>1 hour</td><td>135<span class="r">112–153</span></td><td>—</td><td>13.1%<span class="r">3.9–27.7</span></td><td>40.6%<span class="r">35.7–46.3</span></td><td>$1,249<span class="r">$1,168–$1,278</span></td></tr>
+ <tr><td>6 hours</td><td>133<span class="r">120–152</span></td><td>—</td><td>7.8%<span class="r">4.5–10.0</span></td><td>40.2%<span class="r">31.7–48.9</span></td><td>$1,194<span class="r">$1,047–$1,282</span></td></tr>
+ <tr><td>24 hours</td><td>132<span class="r">112–154</span></td><td class="hot heat">45.1%<span class="r">31.1–54.5</span></td><td>57.6%<span class="r">39.3–69.6</span></td><td>41.7%<span class="r">37.5–46.7</span></td><td>$1,245<span class="r">$1,150–$1,279</span></td></tr>
+ <tr><td>3 days</td><td>126<span class="r">113–157</span></td><td class="hot heat">92.4%<span class="r">80.5–99.4</span></td><td>98.9%<span class="r">97.3–100.0</span></td><td>44.9%<span class="r">42.5–48.3</span></td><td>$1,256<span class="r">$1,237–$1,274</span></td></tr>
+ <tr><td>7 days</td><td>84<span class="r">60–118</span></td><td class="hot heat">97.8%<span class="r">92.3–100.0</span></td><td>99.3%<span class="r">97.4–100.0</span></td><td>45.5%<span class="r">39.8–52.6</span></td><td>$1,133<span class="r">$617–$1,332</span></td></tr>
+ </tbody></table>
+</section>
+
+<section id="method">
+ <h2>How we measured — and what it can’t prove</h2>
+ <p class="kicker">Careful method, honest limits — so the headline can be trusted.</p>
+ <div class="grid">
+  <div class="box"><h3>Method</h3><ul>
+   <li><b>Source:</b> CoinGecko Onchain megafilter, Solana pools in 1-hour age windows at 0, 1, 6, 24, 72, 168h.</li>
+   <li><b>Unit is the token:</b> pools deduplicated per base token; activity summed across its sampled pools; reserve from its largest pool.</li>
+   <li><b>4 locked-method snapshots</b> (12–13 Dec 2026); one earlier wide-window snapshot excluded and listed in the data.</li>
+   <li>Missing values are <b>excluded, never counted as zero</b>.</li></ul></div>
+  <div class="box"><h3>Limitations</h3><ul>
+   <li>Indexed megafilter <b>sample, not a census</b> — pools that leave the index aren’t counted.</li>
+   <li><b>Cross-section</b> by age point, not the same tokens followed from birth to death.</li>
+   <li>Each age point was born in a different hour — hence <b>mean + range</b> everywhere.</li>
+   <li>Reserve is a liquidity proxy, <b>not a rug/scam verdict</b>.</li></ul></div>
+ </div>
+</section>
+
+<footer>
+ Data by <b>CoinGecko</b> (Onchain megafilter) · Raw snapshots + <code>data/summary.json</code> / <code>data/summary.csv</code> in the repo<br>
+ Reproduce: <code>python3 src/aggregate_snapshots.py</code> · Tests: <code>python3 -m unittest discover -s tests</code><br>
+ Built for Superteam Long Tail — Analytics, Data &amp; Media. Not financial advice.
+</footer>
+</main></body></html>

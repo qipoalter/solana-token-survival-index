@@ -1,0 +1,425 @@
+{
+  "fetched_at_utc": "2026-12-12T12:23:41.545447+00:00",
+  "method": "1h windows at target ages, pages 1/5/10/20/35/50/75/100, dedupe pools by address, unit=token (reserve=max pool, vol/tx summed across sampled pools), missing excluded",
+  "cohorts": [
+    {
+      "cohort": "<1 jam",
+      "age_window_hours": [
+        0,
+        1
+      ],
+      "fetched_at_utc": "2026-12-12T12:23:46.707953+00:00",
+      "sample_tokens": 119,
+      "pools_seen_unique": 140,
+      "pages_nonempty": [
+        1,
+        5,
+        10,
+        20,
+        35,
+        50,
+        75
+      ],
+      "age_sample_min_h": 0.01,
+      "age_sample_max_h": 0.98,
+      "median_reserve_usd": 1292.11,
+      "p25_reserve_usd": 226.73,
+      "p75_reserve_usd": 1579.84,
+      "median_fdv_usd": 1665.55,
+      "pct_reserve_under_1000": 42.0,
+      "pct_reserve_under_100": 21.0,
+      "pct_vol24_under_10": 6.7,
+      "pct_vol24_under_10_ci95": [
+        3.4,
+        12.7
+      ],
+      "pct_no_tx24": null,
+      "pct_no_tx24_ci95": null,
+      "pct_alive_24h": null,
+      "median_vol24_usd": 352.4,
+      "median_tx24_active": 38.0,
+      "n_missing": {
+        "reserve": 0,
+        "vol24": 0,
+        "tx24": 0
+      },
+      "top_dex": [
+        [
+          "pump-fun",
+          97,
+          81.5
+        ],
+        [
+          "meteora-damm-v2",
+          11,
+          9.2
+        ],
+        [
+          "pumpswap",
+          7,
+          5.9
+        ],
+        [
+          "meteora-dbc",
+          3,
+          2.5
+        ],
+        [
+          "raydium-launchlab",
+          1,
+          0.8
+        ]
+      ]
+    },
+    {
+      "cohort": "1 jam",
+      "age_window_hours": [
+        1,
+        2
+      ],
+      "fetched_at_utc": "2026-12-12T12:23:52.139289+00:00",
+      "sample_tokens": 136,
+      "pools_seen_unique": 140,
+      "pages_nonempty": [
+        1,
+        5,
+        10,
+        20,
+        35,
+        50,
+        75
+      ],
+      "age_sample_min_h": 1.01,
+      "age_sample_max_h": 1.94,
+      "median_reserve_usd": 1168.18,
+      "p25_reserve_usd": 148.4,
+      "p75_reserve_usd": 1412.5,
+      "median_fdv_usd": 1630.31,
+      "pct_reserve_under_1000": 46.3,
+      "pct_reserve_under_100": 22.8,
+      "pct_vol24_under_10": 11.8,
+      "pct_vol24_under_10_ci95": [
+        7.4,
+        18.3
+      ],
+      "pct_no_tx24": null,
+      "pct_no_tx24_ci95": null,
+      "pct_alive_24h": null,
+      "median_vol24_usd": 156.3,
+      "median_tx24_active": 31.5,
+      "n_missing": {
+        "reserve": 0,
+        "vol24": 0,
+        "tx24": 0
+      },
+      "top_dex": [
+        [
+          "pump-fun",
+          117,
+          86.0
+        ],
+        [
+          "pumpswap",
+          8,
+          5.9
+        ],
+        [
+          "meteora-damm-v2",
+          7,
+          5.1
+        ],
+        [
+          "stonkfun",
+          1,
+          0.7
+        ],
+        [
+          "meteora-dbc",
+          1,
+          0.7
+        ]
+      ]
+    },
+    {
+      "cohort": "6 jam",
+      "age_window_hours": [
+        6,
+        7
+      ],
+      "fetched_at_utc": "2026-12-12T12:23:58.005453+00:00",
+      "sample_tokens": 133,
+      "pools_seen_unique": 140,
+      "pages_nonempty": [
+        1,
+        5,
+        10,
+        20,
+        35,
+        50,
+        75
+      ],
+      "age_sample_min_h": 6.02,
+      "age_sample_max_h": 7.01,
+      "median_reserve_usd": 1046.8,
+      "p25_reserve_usd": 43.92,
+      "p75_reserve_usd": 1330.3,
+      "median_fdv_usd": 1627.49,
+      "pct_reserve_under_1000": 48.9,
+      "pct_reserve_under_100": 29.3,
+      "pct_vol24_under_10": 4.5,
+      "pct_vol24_under_10_ci95": [
+        2.1,
+        9.5
+      ],
+      "pct_no_tx24": null,
+      "pct_no_tx24_ci95": null,
+      "pct_alive_24h": null,
+      "median_vol24_usd": 413.51,
+      "median_tx24_active": 58.0,
+      "n_missing": {
+        "reserve": 0,
+        "vol24": 0,
+        "tx24": 0
+      },
+      "top_dex": [
+        [
+          "pump-fun",
+          104,
+          78.2
+        ],
+        [
+          "pumpswap",
+          15,
+          11.3
+        ],
+        [
+          "meteora-damm-v2",
+          9,
+          6.8
+        ],
+        [
+          "raydium-launchlab",
+          1,
+          0.8
+        ],
+        [
+          "bags-fm",
+          1,
+          0.8
+        ]
+      ]
+    },
+    {
+      "cohort": "24 jam",
+      "age_window_hours": [
+        24,
+        25
+      ],
+      "fetched_at_utc": "2026-12-12T12:24:03.564540+00:00",
+      "sample_tokens": 135,
+      "pools_seen_unique": 138,
+      "pages_nonempty": [
+        1,
+        5,
+        10,
+        20,
+        35,
+        50,
+        75
+      ],
+      "age_sample_min_h": 24.02,
+      "age_sample_max_h": 25.0,
+      "median_reserve_usd": 1149.67,
+      "p25_reserve_usd": 91.5,
+      "p75_reserve_usd": 1333.93,
+      "median_fdv_usd": 1616.8,
+      "pct_reserve_under_1000": 46.7,
+      "pct_reserve_under_100": 25.9,
+      "pct_vol24_under_10": 39.3,
+      "pct_vol24_under_10_ci95": [
+        31.4,
+        47.7
+      ],
+      "pct_no_tx24": 31.1,
+      "pct_no_tx24_ci95": [
+        23.9,
+        39.4
+      ],
+      "pct_alive_24h": 60.7,
+      "median_vol24_usd": 36.69,
+      "median_tx24_active": 29.0,
+      "n_missing": {
+        "reserve": 0,
+        "vol24": 0,
+        "tx24": 0
+      },
+      "top_dex": [
+        [
+          "pump-fun",
+          113,
+          83.7
+        ],
+        [
+          "meteora-damm-v2",
+          8,
+          5.9
+        ],
+        [
+          "pumpswap",
+          6,
+          4.4
+        ],
+        [
+          "meteora-dbc",
+          5,
+          3.7
+        ],
+        [
+          "raydium-launchlab",
+          1,
+          0.7
+        ]
+      ]
+    },
+    {
+      "cohort": "3 hari",
+      "age_window_hours": [
+        72,
+        73
+      ],
+      "fetched_at_utc": "2026-12-12T12:24:09.173245+00:00",
+      "sample_tokens": 117,
+      "pools_seen_unique": 120,
+      "pages_nonempty": [
+        1,
+        5,
+        10,
+        20,
+        35,
+        50
+      ],
+      "age_sample_min_h": 72.0,
+      "age_sample_max_h": 72.65,
+      "median_reserve_usd": 1274.04,
+      "p25_reserve_usd": 95.74,
+      "p75_reserve_usd": 1415.98,
+      "median_fdv_usd": 1710.91,
+      "pct_reserve_under_1000": 43.6,
+      "pct_reserve_under_100": 25.6,
+      "pct_vol24_under_10": 98.3,
+      "pct_vol24_under_10_ci95": [
+        94.0,
+        99.5
+      ],
+      "pct_no_tx24": 94.0,
+      "pct_no_tx24_ci95": [
+        88.2,
+        97.1
+      ],
+      "pct_alive_24h": 1.7,
+      "median_vol24_usd": 0.0,
+      "median_tx24_active": 2.0,
+      "n_missing": {
+        "reserve": 0,
+        "vol24": 0,
+        "tx24": 0
+      },
+      "top_dex": [
+        [
+          "pump-fun",
+          100,
+          85.5
+        ],
+        [
+          "pumpswap",
+          12,
+          10.3
+        ],
+        [
+          "meteora-damm-v2",
+          2,
+          1.7
+        ],
+        [
+          "meteora-dbc",
+          1,
+          0.9
+        ],
+        [
+          "orca",
+          1,
+          0.9
+        ]
+      ]
+    },
+    {
+      "cohort": "7 hari",
+      "age_window_hours": [
+        168,
+        169
+      ],
+      "fetched_at_utc": "2026-12-12T12:24:13.991758+00:00",
+      "sample_tokens": 79,
+      "pools_seen_unique": 80,
+      "pages_nonempty": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "age_sample_min_h": 168.0,
+      "age_sample_max_h": 168.65,
+      "median_reserve_usd": 617.13,
+      "p25_reserve_usd": 25.92,
+      "p75_reserve_usd": 1433.34,
+      "median_fdv_usd": 1518.34,
+      "pct_reserve_under_1000": 52.6,
+      "pct_reserve_under_100": 35.9,
+      "pct_vol24_under_10": 100.0,
+      "pct_vol24_under_10_ci95": [
+        95.4,
+        100.0
+      ],
+      "pct_no_tx24": 98.7,
+      "pct_no_tx24_ci95": [
+        93.2,
+        99.8
+      ],
+      "pct_alive_24h": 0.0,
+      "median_vol24_usd": 0.0,
+      "median_tx24_active": 1.0,
+      "n_missing": {
+        "reserve": 1,
+        "vol24": 0,
+        "tx24": 0
+      },
+      "top_dex": [
+        [
+          "pump-fun",
+          63,
+          79.7
+        ],
+        [
+          "pumpswap",
+          7,
+          8.9
+        ],
+        [
+          "meteora-damm-v2",
+          5,
+          6.3
+        ],
+        [
+          "orca",
+          1,
+          1.3
+        ],
+        [
+          "raydium-launchlab",
+          1,
+          1.3
+        ]
+      ]
+    }
+  ]
+}
